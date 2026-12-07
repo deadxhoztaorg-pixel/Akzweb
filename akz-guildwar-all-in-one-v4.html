@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AKZ GUILD WAR // Esports Tournament Hub</title>
+  <style>
+    /* =========================================================================
+       SELF-CONTAINED ZERO-CDN STYLESHEET (Works Offline & in Restricted WebViews)
+       ========================================================================= */
+    :root {
+      --bg-obsidian: #09090B;
+      --bg-card: #111114;
+      --bg-card-elevated: #17171C;
+      --bg-input: #0D0D10;
+      --border-subtle: #232329;
+      --border-bright: #32323B;
+      --orange: #FF5500;
+      --orange-hover: #FF6B1A;
+      --orange-glow: rgba(255, 85, 0, 0.25);
+      --orange-tint: rgba(255, 85, 0, 0.12);
+      --emerald: #10B981;
+      --emerald-tint: rgba(16, 185, 129, 0.14);
+      --red: #EF4444;
+      --red-tint: rgba(239, 68, 68, 0.14);
+      --amber: #F59E0B;
+      --amber-tint: rgba(245, 158, 11, 0.14);
+      --text-main: #FAFAFA;
+      --text-muted: #A1A1AA;
+      --text-dim: #71717A;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Typography */
+    .mono { font-family: var(--font-mono); }
+    .uppercase { text-transform: uppercase; }
+    .text-orange { color: var(--orange); }
+    .text-emerald { color: var(--emerald); }
+    .text-red { color: var(--red); }
+    .text-amber { color: var(--amber); }
+    .text-muted { color: var(--text-muted); }
+    .text-dim { color: var(--text-dim); }
+    .font-bold { font-weight: 700; }
+    .font-black { font-weight: 900; }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+    @media (min-width: 768px) {
+      .container { padding: 0 24px; }
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 0 14px;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    button:active, .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #FF5500 0%, #FF7700 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px var(--orange-glow);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #FF661A 0%, #FF851A 100%);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card-elevated);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover {
+      border-color: var(--border-bright);
+      background-color: #1F1F26;
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: #052E16;
+      font-weight: 800;
+    }
+
+    .btn-danger {
+      background-color: var(--red-tint);
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .btn-danger:hover {
+      background-color: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-sm {
+      min-height: 32px;
+      padding: 0 8px;
+      font-size: 11px;
+      border-radius: 8px;
+    }
+    @media (min-width: 420px) {
+      .btn-sm { min-height: 34px; padding: 0 10px; font-size: 12px; }
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Inputs */
+    input, textarea, select {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 16px; /* Prevents iOS/Android auto-zoom */
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px var(--orange-tint);
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    /* Top Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      height: 58px;
+      display: flex;
+      align-items: center;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1E3A8A, #09090B);
+      border: 2px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px var(--orange-glow);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .brand-title {
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    @media (min-width: 420px) {
+      .brand-title { font-size: 14px; }
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sync-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      background-color: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--amber);
+    }
+    .sync-pill.live {
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.35);
+      background-color: var(--emerald-tint);
+    }
+    @media (min-width: 640px) {
+      .sync-pill { display: inline-flex; }
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+    }
+    .drawer-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .drawer-link {
+      background-color: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 24px 0 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.95fr;
+        align-items: center;
+        gap: 28px;
+      }
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      background-color: var(--orange-tint);
+      border: 1px solid rgba(255, 85, 0, 0.3);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: clamp(2.2rem, 8vw, 3.6rem);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+    .hero-cta-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 480px) {
+      .hero-cta-row {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+
+    /* Invitational Card */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+    .status-open {
+      background-color: var(--emerald-tint);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .status-closed {
+      background-color: var(--red-tint);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .info-rows {
+      margin-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--orange);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: clamp(1.45rem, 5vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    /* Rooms Grid */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .rooms-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .rooms-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .room-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .cred-box {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    /* Slots Grid */
+    .slots-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    @media (min-width: 640px) {
+      .slots-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    }
+    @media (min-width: 1024px) {
+      .slots-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .slot-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slot-card.claimed {
+      border-color: rgba(255, 85, 0, 0.45);
+      background: linear-gradient(180deg, rgba(255, 85, 0, 0.08) 0%, var(--bg-card) 100%);
+    }
+    .slot-card.promoted {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, var(--bg-card) 100%);
+    }
+    .slot-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--orange);
+    }
+    .slot-name {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 4px;
+    }
+    .slot-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Points & Prize Bento */
+    .points-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .points-layout {
+        grid-template-columns: 1fr 1.2fr;
+        align-items: start;
+      }
+    }
+    .prize-banner {
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.15) 0%, var(--bg-card) 100%);
+      border: 1px solid rgba(255, 85, 0, 0.4);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .point-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    /* Leaderboard Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    th {
+      padding: 11px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-card-elevated);
+    }
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* =========================================================================
+       WIDE RESPONSIVE MODAL & COMMAND CONSOLE SYSTEM
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 8px;
+      overflow-y: auto;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-panel {
+      width: 96vw;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      margin: auto;
+    }
+
+    /* Wide Admin Command Console */
+    .console-panel {
+      width: 96vw;
+      max-width: 1060px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      margin: auto;
+    }
+    @media (min-width: 768px) {
+      .console-panel { padding: 24px; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      min-height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background-color: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Segmented Tabs inside Console */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      min-height: 36px;
+      padding: 0 6px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+    }
+    .tab-btn.active {
+      background-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    /* Console Desktop Multi-Column Grid */
+    .console-overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 840px) {
+      .console-overview-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: start;
+      }
+    }
+
+    .sub-box {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    /* Switch Toggle */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .switch {
+      width: 58px;
+      height: 32px;
+      min-height: 32px;
+      padding: 3px;
+      border-radius: 999px;
+      background-color: #27272A;
+      border: 1px solid var(--border-bright);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      transition: background-color 0.15s ease;
+    }
+    .switch.on {
+      background-color: var(--emerald);
+      justify-content: flex-end;
+    }
+    .switch-knob {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    }
+
+            /* Scroll Wheel Date & Time Picker ("Set date and time") */
+    .wheel-section {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .wheel-time-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr 1fr;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .wheel-colon {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-top: 2px;
+      text-align: center;
+    }
+    .wheel-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .wheel-scroll-box {
+      width: 100%;
+      height: 108px;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      background-color: transparent;
+      padding: 36px 0;
+      scrollbar-width: none;
+      position: relative;
+    }
+    .wheel-scroll-box::-webkit-scrollbar {
+      display: none;
+    }
+    .wheel-item {
+      height: 36px;
+      line-height: 36px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: #8E8E93;
+      scroll-snap-align: center;
+      cursor: pointer;
+      transition: color 0.12s ease, font-size 0.12s ease;
+    }
+    .wheel-item.selected {
+      color: #FAFAFA;
+      font-size: 17px;
+      font-weight: 700;
+      border-top: 1.5px solid #52525B;
+      border-bottom: 1.5px solid #52525B;
+    }
+    .wheel-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+    .wheel-link-btn {
+      background: transparent;
+      border: none;
+      min-height: 38px;
+      padding: 0 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #D4D4D8;
+    }
+    .wheel-link-btn:hover {
+      color: #FFFFFF;
+    }
+    .wheel-set-btn {
+      background: transparent;
+      border: none;
+      min-height: 38px;
+      padding: 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #FF6A1A;
+    }
+
+    /* Input with Right-Side Date/Time Button */
+    .input-with-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .input-with-picker input {
+      flex: 1;
+      min-width: 0;
+    }
+    .picker-trigger-btn {
+      flex-shrink: 0;
+      min-height: 42px;
+      padding: 0 11px;
+      background-color: var(--orange-tint);
+      border: 1px solid rgba(255, 85, 0, 0.45);
+      color: var(--orange);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .picker-trigger-btn:hover {
+      background-color: var(--orange);
+      color: #FFFFFF;
+    }
+    .stepper-box {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      min-height: 30px;
+      padding: 0;
+      border-radius: 8px;
+      background-color: var(--bg-card-elevated);
+      border: 1px solid var(--border-bright);
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    /* Time Picker Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip {
+      min-height: 30px;
+      padding: 0 9px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      background-color: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 7px;
+    }
+    .chip:hover {
+      border-color: var(--orange);
+      color: var(--text-main);
+    }
+
+    /* Admin Slot Row */
+    .admin-slot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .admin-slot-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .admin-slot-item {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background-color: var(--bg-card-elevated);
+      border: 1px solid var(--orange);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    /* Floating Admin Button */
+    .floating-console-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 65;
+      border-radius: 999px;
+      padding: 0 18px;
+      height: 46px;
+      box-shadow: 0 10px 28px rgba(255, 85, 0, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Alert -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Top Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="javascript:void(0)" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="brand">
+        <div class="brand-avatar">
+          <img src="data:image/jpeg;base64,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" alt="Akshay AKZ Profile Logo" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;" />
+        </div>
+        <span class="brand-title">AKZ <span class="text-orange">GUILD WAR</span></span>
+      </a>
+
+      <div id="nav-sync-pill" class="sync-pill">
+        <span class="dot"></span>
+        <span id="nav-sync-text">LOCAL</span>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Logged Out Controls -->
+        <div id="auth-logged-out" style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="btn-secondary btn-sm" onclick="openModal('login-modal')">Login</button>
+          <button type="button" class="btn-primary btn-sm" onclick="openModal('register-user-modal')">Register</button>
+        </div>
+
+        <!-- Logged In Controls -->
+        <div id="auth-logged-in" class="hidden" style="display:flex;align-items:center;gap:6px;">
+          <span class="mono text-orange font-bold" style="font-size:12px;"> <span id="current-username"></span></span>
+          <button type="button" class="btn-secondary btn-sm" onclick="logoutUser()">Logout</button>
+          <button type="button" id="admin-lock-btn" class="btn-primary btn-sm hidden" onclick="openConsole()" title="Command Console"> Console</button>
+        </div>
+
+        <button type="button" class="btn-secondary btn-sm" onclick="toggleDrawer()" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Down Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer hidden">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">
+        <span class="text-muted font-bold">SYNC ENGINE:</span>
+        <span id="drawer-sync-status" class="mono font-bold text-amber">LOCAL STORAGE MODE</span>
+      </div>
+      <div class="drawer-links">
+        <a href="#rooms-section" class="drawer-link" onclick="toggleDrawer()">01 // Rooms</a>
+        <a href="#leaderboard-section" class="drawer-link" onclick="toggleDrawer()">02 // Standings</a>
+        <a href="#slots-section" class="drawer-link" onclick="toggleDrawer()">03 // 15 Slots</a>
+        <a href="#points-section" class="drawer-link" onclick="toggleDrawer()">04 // Prizes & Pts</a>
+      </div>
+      <button type="button" id="drawer-console-btn" class="btn-primary btn-full hidden" style="margin-top:10px;" onclick="toggleDrawer(); openConsole();">Open Admin Command Console</button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker" style="padding:4px 12px 4px 5px;gap:8px;">
+          <img src="data:image/jpeg;base64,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" alt="Akshay AKZ" style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid var(--orange);" />
+          <span><span id="hero-host-kicker">AKSHAY AKZ</span> PRESENTS // FREE FIRE</span>
+        </div>
+        <h1 class="hero-title">AKZ<br><span class="text-orange">GUILD WAR.</span></h1>
+        <p class="hero-sub">
+          <strong>12 Permanent Main Slots + 3 Backup Reserve Slots</strong> competing across Bermuda and Purgatory. Atomic multi-device slot lock enabled.
+        </p>
+
+        <div id="login-warning-banner" class="hidden" style="background:var(--red-tint);border:1px solid rgba(239,68,68,0.4);color:#FCA5A5;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700;margin-bottom:12px;">
+           Please login or register an account first before claiming a guild slot!
+        </div>
+
+        <div class="hero-cta-row">
+          <button type="button" class="btn-primary" style="height:48px;font-size:14px;" onclick="handleClaimSlotClick()">Register Guild Slot &rarr;</button>
+          <a href="#rooms-section" class="btn btn-secondary" style="height:48px;text-decoration:none;"> Room ID &amp; Pass</a>
+        </div>
+      </div>
+
+      <!-- Invitational Live Card -->
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span id="hero-reg-badge" class="status-badge status-closed">
+            <span class="dot"></span>
+            <span id="hero-reg-badge-text">REGISTRATION CLOSED</span>
+          </span>
+          <span class="mono text-dim" style="font-size:11px;">BERMUDA + PURGATORY</span>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="mono text-orange font-bold" style="font-size:11px;letter-spacing:0.06em;">THE GUILD WAR INVITATIONAL</div>
+          <div style="font-size:28px;font-weight:900;line-height:1.1;margin-top:4px;">
+            <span id="hero-claimed-count" class="text-orange">0</span> / 15 <span style="font-size:16px;color:var(--text-muted);">SLOTS CLAIMED</span>
+          </div>
+          <div class="mono text-dim" style="font-size:11px;margin-top:3px;">12 MAIN SLOTS + 3 BACKUP SLOTS</div>
+        </div>
+
+        <div class="info-rows">
+          <div class="info-row">
+            <span class="mono text-muted">REG OPENS:</span>
+            <span id="display-reg-open" class="mono font-bold">Coming Soon</span>
+          </div>
+          <div class="info-row">
+            <span class="mono text-muted">REG CLOSES:</span>
+            <span id="display-reg-close" class="mono font-bold">Coming Soon</span>
+          </div>
+          <div class="info-row">
+            <span class="mono text-muted">PASSWORD TIME:</span>
+            <span id="display-pass-time" class="mono font-bold text-orange">Coming Soon</span>
+          </div>
+          <div class="info-row">
+            <span class="mono text-muted">HOSTED BY:</span>
+            <span id="display-host-name" class="mono font-bold uppercase">AKSHAY AKZ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 // TOURNAMENT ROOMS -->
+  <section id="rooms-section" class="section">
+    <div class="container">
+      <div class="section-tag">01 // TOURNAMENT ROOMS</div>
+      <h2 class="section-title">CREATED ROOMS<span class="text-orange">.</span></h2>
+      <p class="section-desc">Custom lobby ID &amp; Password unlock automatically at the scheduled Password Time for Main Slots (#01–#12) and Admin-promoted Backup Slots (#13–#15).</p>
+      <div id="public-rooms-grid" class="rooms-grid"></div>
+    </div>
+  </section>
+
+  <!-- 02 // LEADERBOARD -->
+  <section id="leaderboard-section" class="section">
+    <div class="container">
+      <div class="section-tag">02 // STANDINGS</div>
+      <h2 class="section-title">LEADERBOARD<span class="text-orange">.</span></h2>
+      <p class="section-desc">Official verified standings published by the tournament host.</p>
+      <div id="public-leaderboard-container"></div>
+    </div>
+  </section>
+
+  <!-- 03 // REGISTERED GUILDS -->
+  <section id="slots-section" class="section">
+    <div class="container">
+      <div class="slots-header-bar">
+        <div>
+          <div class="section-tag">03 // REGISTRATION</div>
+          <h2 class="section-title">REGISTERED GUILDS<span class="text-orange">.</span></h2>
+        </div>
+        <button type="button" class="btn-primary btn-sm" onclick="handleClaimSlotClick()">+ Register Slot</button>
+      </div>
+
+      <div style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">
+        <span class="mono font-bold text-orange" style="font-size:12px;">PERMANENT MAIN SLOTS (#01 – #12)</span>
+        <span id="main-slots-counter" class="mono text-muted" style="font-size:12px;">0 / 12</span>
+      </div>
+      <div id="main-slots-grid" class="slots-grid" style="margin-bottom:20px;"></div>
+
+      <div style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">
+        <span class="mono font-bold text-amber" style="font-size:12px;">BACKUP RESERVE SLOTS (#13 – #15)</span>
+        <span id="backup-slots-counter" class="mono text-muted" style="font-size:12px;">0 / 3</span>
+      </div>
+      <div id="backup-slots-grid" class="slots-grid"></div>
+    </div>
+  </section>
+
+  <!-- 04 // PLAY FOR THE TOP -->
+  <section id="points-section" class="section" style="border-bottom:none;">
+    <div class="container">
+      <div class="section-tag">04 // PLAY FOR THE TOP</div>
+      <h2 class="section-title">THE POINTS MATTER<span class="text-orange">.</span></h2>
+      <p class="section-desc">Climb total-points standings across Bermuda and Purgatory to win the prize pool.</p>
+
+      <div class="points-layout">
+        <div class="prize-banner">
+          <div class="mono text-orange font-bold" style="font-size:11px;letter-spacing:0.08em;">TOTAL PRIZE POOL</div>
+          <div id="public-prize-pool" style="font-size:28px;font-weight:900;margin-top:4px;">&#8377;30,000 + trophies</div>
+        </div>
+
+        <div class="points-grid">
+          <div class="point-box">
+            <div class="mono text-muted" style="font-size:11px;">BOOYAH (#1)</div>
+            <div class="font-black text-orange" style="font-size:20px;margin-top:3px;">+<span id="pt-booyah-display">12</span> PTS</div>
+          </div>
+          <div class="point-box">
+            <div class="mono text-muted" style="font-size:11px;">2ND PLACE</div>
+            <div class="font-black" style="font-size:20px;margin-top:3px;">+<span id="pt-second-display">9</span> PTS</div>
+          </div>
+          <div class="point-box">
+            <div class="mono text-muted" style="font-size:11px;">3RD PLACE</div>
+            <div class="font-black" style="font-size:20px;margin-top:3px;">+<span id="pt-third-display">8</span> PTS</div>
+          </div>
+          <div class="point-box">
+            <div class="mono text-muted" style="font-size:11px;">PER ELIMINATION</div>
+            <div class="font-black text-orange" style="font-size:20px;margin-top:3px;">+<span id="pt-kill-display">1</span> PT / KILL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Admin Command Console Button (Visible Only to Admin) -->
+  <button type="button" id="floating-console-btn" class="btn-primary floating-console-btn hidden" onclick="openConsole()">
+     Command Console
+  </button>
+
+  <!-- =========================================================================
+       MODALS (Non-Stacking, Mobile & PC Ergonomic)
+       ========================================================================= -->
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="mono text-orange font-bold" style="font-size:11px;">PLAYER &amp; ADMIN ACCESS</div>
+          <h3 style="font-size:22px;font-weight:900;">Sign In</h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal('login-modal')">&times;</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();handleLoginSubmit(event);}">
+        <div>
+          <label for="login-user">Username</label>
+          <input type="text" id="login-user" required placeholder="Enter your username" autocomplete="username" />
+        </div>
+        <div>
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" required placeholder="Enter password" autocomplete="current-password" />
+        </div>
+        <button type="button" class="btn-primary btn-full" onclick="handleLoginSubmit(event)">Login &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Player Account Registration Modal -->
+  <div id="register-user-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="mono text-orange font-bold" style="font-size:11px;">CREATE ACCOUNT</div>
+          <h3 style="font-size:22px;font-weight:900;">Player Sign Up</h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal('register-user-modal')">&times;</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();handleUserRegisterSubmit(event);}">
+        <div>
+          <label for="reg-username">Gamertag / Username</label>
+          <input type="text" id="reg-username" required minlength="3" placeholder="e.g. deadxhozta" />
+        </div>
+        <div>
+          <label for="reg-password">Create Password</label>
+          <input type="password" id="reg-password" required minlength="4" placeholder="Minimum 4 characters" />
+        </div>
+        <button type="button" class="btn-primary btn-full" onclick="handleUserRegisterSubmit(event)">Create Account &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guild Slot Claim Modal -->
+  <div id="guild-slot-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="mono text-orange font-bold" style="font-size:11px;">ATOMIC SLOT LOCK // 15 SLOTS</div>
+          <h3 style="font-size:22px;font-weight:900;">Register Your Guild</h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal('guild-slot-modal')">&times;</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;" onkeydown="if(event.key==='Enter'){event.preventDefault();handleGuildSlotSubmit(event);}">
+        <div>
+          <label for="guild-name-input">Guild Name</label>
+          <input type="text" id="guild-name-input" required placeholder="e.g. Team AKZ" />
+        </div>
+        <div>
+          <label for="guild-id-input">Guild ID (5 to 10 Digits)</label>
+          <input type="text" id="guild-id-input" required pattern="[0-9]{5,10}" inputmode="numeric" placeholder="e.g. 30129485" />
+        </div>
+        <div>
+          <label for="guild-discord-input">Discord Username</label>
+          <input type="text" id="guild-discord-input" required placeholder="deadxhozta67" oninput="formatDiscordAtPrefix(this)" onblur="formatDiscordAtPrefix(this)" />
+        </div>
+        <button type="button" id="claim-slot-submit-btn" class="btn-primary btn-full" onclick="handleGuildSlotSubmit(event)">Submit &amp; Claim Next Slot &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup Promotion Popup Alert (Shown to Promoted Backup Captain) -->
+  <div id="promotion-alert-modal" class="modal-backdrop hidden">
+    <div class="modal-panel" style="border-color:var(--emerald);text-align:center;">
+      <div style="font-size:38px;margin-bottom:6px;"></div>
+      <div class="mono text-emerald font-bold" style="font-size:11px;letter-spacing:0.08em;">MAIN ROSTER PROMOTION</div>
+      <h3 style="font-size:22px;font-weight:900;margin:6px 0;">YOU ARE SELECTED TO MAIN SLOTS!</h3>
+      <p id="promotion-alert-text" class="text-muted" style="font-size:13px;margin-bottom:16px;">
+        Your backup guild has been promoted into the active match roster. Room ID &amp; Password are now unlocked for your account!
+      </p>
+      <button type="button" class="btn-emerald btn-full" onclick="acknowledgePromotion()">View Room ID &amp; Password</button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       WIDE ADMIN COMMAND CONSOLE
+       ========================================================================= -->
+  <div id="command-console-modal" class="modal-backdrop hidden">
+    <div class="console-panel">
+      <div class="modal-header">
+        <div>
+          <div class="mono text-orange font-bold" style="font-size:11px;">COMMAND CONSOLE</div>
+          <h2 style="font-size:22px;font-weight:900;">Tournament Management Hub</h2>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-danger btn-sm" onclick="logoutUser()">Log out</button>
+            <span id="console-sync-badge" class="mono font-bold text-amber" style="font-size:11px;background:var(--bg-input);padding:5px 9px;border-radius:7px;border:1px solid var(--border-subtle);">LOCAL</span>
+            <span id="console-slot-badge" class="mono font-bold" style="font-size:11px;background:var(--bg-input);padding:5px 9px;border-radius:7px;border:1px solid var(--border-subtle);">0 / 15 SLOTS</span>
+          </div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal('command-console-modal')">&times;</button>
+      </div>
+
+      <!-- Segmented Tabs -->
+      <div class="tab-bar">
+        <button type="button" class="tab-btn active" data-tab="overview" onclick="switchConsoleTab('overview')">Overview</button>
+        <button type="button" class="tab-btn" data-tab="rooms" onclick="switchConsoleTab('rooms')">Rooms</button>
+        <button type="button" class="tab-btn" data-tab="slots" onclick="switchConsoleTab('slots')">Slots &amp; Pts</button>
+        <button type="button" class="tab-btn" data-tab="sync" onclick="switchConsoleTab('sync')">Sync</button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <div id="tab-overview" class="console-tab-pane">
+        <div class="console-overview-grid">
+          <!-- Left Column: Registration Toggle, Prize, Host, Points -->
+          <div class="sub-box" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="toggle-row" style="padding-bottom:12px;border-bottom:1px solid var(--border-subtle);">
+              <div>
+                <div class="text-muted" style="font-size:12px;font-weight:700;">Registration Status (Instant 0ms)</div>
+                <div id="console-reg-status-label" class="mono font-black text-red" style="font-size:15px;">CLOSED</div>
+              </div>
+              <button type="button" id="reg-toggle-switch" class="switch" onclick="toggleRegistrationInstant()" aria-label="Toggle Registration">
+                <span class="switch-knob"></span>
+              </button>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="admin-prize-input">Prize Pool Announcement</label>
+                <input type="text" id="admin-prize-input" value="₹30,000 + trophies" />
+              </div>
+              <div>
+                <label for="admin-host-input">Host Name</label>
+                <input type="text" id="admin-host-input" value="Akshay AKZ" />
+              </div>
+            </div>
+
+            <div>
+              <label>Scoring Rules (Points)</label>
+              <div class="grid-2">
+                <div>
+                  <label for="pt-booyah-input" style="font-size:10px;">Booyah (#1)</label>
+                  <input type="number" id="pt-booyah-input" value="12" min="0" />
+                </div>
+                <div>
+                  <label for="pt-second-input" style="font-size:10px;">2nd Place</label>
+                  <input type="number" id="pt-second-input" value="9" min="0" />
+                </div>
+                <div>
+                  <label for="pt-third-input" style="font-size:10px;">3rd Place</label>
+                  <input type="number" id="pt-third-input" value="8" min="0" />
+                </div>
+                <div>
+                  <label for="pt-kill-input" style="font-size:10px;">Per Kill Pt</label>
+                  <input type="number" id="pt-kill-input" value="1" min="0" />
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary btn-full" onclick="saveOverviewSettings()">&#10003; Save Settings</button>
+          </div>
+
+          <!-- Right Column: Quick Actions, Backup Roll, Leaderboard Controls -->
+          <div class="sub-box" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="mono text-orange font-bold" style="font-size:11px;">TOURNAMENT OPERATIONS</div>
+
+            <button type="button" class="btn-primary btn-full" onclick="openSubModal('create-room-modal')">+ Create Tournament Room</button>
+
+            <button type="button" class="btn-secondary btn-full" style="border-color:rgba(245,158,11,0.45);color:#FCD34D;" onclick="openSubModal('backup-roll-modal')">
+               Backup Roll &amp; Reroll (#13–#15)
+            </button>
+
+            <div class="grid-2">
+              <button type="button" class="btn-emerald btn-full" onclick="publishLeaderboard(true)"> Publish Board</button>
+              <button type="button" class="btn-secondary btn-full" onclick="publishLeaderboard(false)">Hide Board</button>
+            </div>
+            <button type="button" class="btn-secondary btn-full" onclick="exportConfiguredHtml()">Download index.html</button>
+
+            <div style="margin-top:6px;padding-top:10px;border-top:1px solid var(--border-subtle);">
+              <button type="button" id="clear-all-trigger-btn" class="btn-danger btn-full" onclick="showClearConfirm(true)"> Remove All / Clear All</button>
+
+              <!-- Inline Confirmation Box (Hidden by default) -->
+              <div id="clear-all-confirm-box" class="hidden" style="margin-top:10px;background:var(--red-tint);border:1px solid rgba(239,68,68,0.45);padding:12px;border-radius:12px;">
+                <div style="font-size:12px;font-weight:700;color:#FECACA;margin-bottom:8px;">
+                  Wipe all 15 guild slots, custom rooms, backup promotions, and match scores?
+                </div>
+                <div class="grid-2">
+                  <button type="button" class="btn-secondary btn-sm" onclick="showClearConfirm(false)">Cancel</button>
+                  <button type="button" class="btn-danger btn-sm" style="background:#DC2626;color:#FFF;" onclick="executeClearAll()">Confirm Wipe</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ROOMS -->
+      <div id="tab-rooms" class="console-tab-pane hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+          <div>
+            <div class="mono text-orange font-bold" style="font-size:11px;">CREATED ROOMS</div>
+            <div class="text-muted" style="font-size:12px;">Tap Manage on any room to edit ID, Password, Registration Window, or Reveal Time.</div>
+          </div>
+          <button type="button" class="btn-primary btn-sm" onclick="openSubModal('create-room-modal')">+ Create Room</button>
+        </div>
+        <div id="admin-rooms-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+
+      <!-- TAB 3: SLOTS & POINTS -->
+      <div id="tab-slots" class="console-tab-pane hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+          <div class="mono text-orange font-bold" style="font-size:12px;">SLOTS &amp; MATCH POINTS (1 TO 15)</div>
+          <button type="button" class="btn-primary btn-sm" onclick="recalculateAllStandings()"> Calculate Standings &amp; Publish</button>
+        </div>
+        <div id="admin-slots-list" class="admin-slot-grid"></div>
+      </div>
+
+      <!-- TAB 4: SYNC & EXPORT -->
+      <div id="tab-sync" class="console-tab-pane hidden">
+        <div class="sub-box" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <div class="mono text-orange font-bold" style="font-size:11px;">FIREBASE REALTIME DATABASE SYNC</div>
+            <p class="text-muted" style="font-size:12px;margin-top:3px;">
+              Paste your Firebase Realtime Database URL (e.g. <code>https://your-project.firebaseio.com</code>) or full <code>firebaseConfig</code> snippet below so all phones sync in real time.
+            </p>
+          </div>
+          <div>
+            <label for="firebase-config-textarea">Firebase Database URL or Config Code</label>
+            <textarea id="firebase-config-textarea" rows="4" placeholder='https://akz-guildwar-default-rtdb.asia-southeast1.firebasedatabase.app'></textarea>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn-primary" onclick="applyFirebaseConfig()">&#9889; Apply &amp; Connect Sync</button>
+            <button type="button" class="btn-secondary" onclick="exportConfiguredHtml()">&#11015; Export index.html</button>
+          </div>
+          <button type="button" id="download-index-btn" class="btn-emerald btn-full" onclick="exportConfiguredHtml()">Download index.html</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SUB-MODALS (Create Room, Manage Room, Backup Roll)
+       ========================================================================= -->
+
+  <!-- Create Tournament Room Modal (Simple Clean Layout) -->
+  <div id="create-room-modal" class="modal-backdrop hidden">
+    <div class="modal-panel" style="max-width:460px;">
+      <div class="modal-header" style="align-items:center;">
+        <div class="mono text-orange font-bold" style="font-size:12px;letter-spacing:0.08em;">CREATE TOURNAMENT ROOM</div>
+        <button type="button" class="close-btn" onclick="closeSubModal('create-room-modal')">&times;</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label for="new-room-name">Tournament Name (TR Name)</label>
+          <input type="text" id="new-room-name" placeholder="e.g. AKZ Pro League Finals" />
+        </div>
+
+        <div>
+          <label for="new-reg-open">Registration Open</label>
+          <div style="position:relative;display:flex;align-items:center;">
+            <input type="text" id="new-reg-open" readonly placeholder="Select date & time" onclick="openDateTimePicker('new-reg-open', 'create-room-modal', 'Set date and time')" style="cursor:pointer;padding-right:36px;" />
+            <span style="position:absolute;right:12px;color:var(--text-muted);pointer-events:none;font-size:12px;">&#9662;</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="new-reg-close">Registration Close</label>
+          <div style="position:relative;display:flex;align-items:center;">
+            <input type="text" id="new-reg-close" readonly placeholder="Select date & time" onclick="openDateTimePicker('new-reg-close', 'create-room-modal', 'Set date and time')" style="cursor:pointer;padding-right:36px;" />
+            <span style="position:absolute;right:12px;color:var(--text-muted);pointer-events:none;font-size:12px;">&#9662;</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="new-pass-reveal">Password Time</label>
+          <div style="position:relative;display:flex;align-items:center;">
+            <input type="text" id="new-pass-reveal" readonly placeholder="Select date & time" onclick="openDateTimePicker('new-pass-reveal', 'create-room-modal', 'Set date and time')" style="cursor:pointer;padding-right:36px;" />
+            <span style="position:absolute;right:12px;color:var(--text-muted);pointer-events:none;font-size:12px;">&#9662;</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="new-room-id">Room ID</label>
+          <input type="text" id="new-room-id" placeholder="8492019" />
+        </div>
+
+        <div>
+          <label for="new-room-pass">Room Password</label>
+          <input type="text" id="new-room-pass" placeholder="akz2026" />
+        </div>
+
+        <button type="button" class="btn-primary btn-full" style="height:46px;margin-top:4px;" onclick="handleCreateRoomSubmit(event)">Create &amp; Publish Room</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage Room Modal -->
+  <div id="manage-room-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="mono text-orange font-bold" style="font-size:11px;">EDIT ROOM &amp; SCHEDULE</div>
+          <h3 style="font-size:20px;font-weight:900;">Manage Room</h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeSubModal('manage-room-modal')">&times;</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:11px;">
+        <input type="hidden" id="edit-room-index" />
+        <div>
+          <label for="edit-room-name">Room Name / Map</label>
+          <input type="text" id="edit-room-name" required />
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="edit-room-id">Room ID</label>
+            <input type="text" id="edit-room-id" required />
+          </div>
+          <div>
+            <label for="edit-room-pass">Password</label>
+            <input type="text" id="edit-room-pass" required />
+          </div>
+        </div>
+        <div>
+          <label for="edit-reg-open">Registration Open Time</label>
+          <div class="input-with-picker">
+            <input type="text" id="edit-reg-open" />
+            <button type="button" class="picker-trigger-btn" onclick="openDateTimePicker('edit-reg-open', 'manage-room-modal', 'Registration Open Time')"> Pick</button>
+          </div>
+        </div>
+        <div>
+          <label for="edit-reg-close">Registration Close Time</label>
+          <div class="input-with-picker">
+            <input type="text" id="edit-reg-close" />
+            <button type="button" class="picker-trigger-btn" onclick="openDateTimePicker('edit-reg-close', 'manage-room-modal', 'Registration Close Time')"> Pick</button>
+          </div>
+        </div>
+        <div>
+          <label for="edit-pass-reveal">ID &amp; Password Reveal Time</label>
+          <div class="input-with-picker">
+            <input type="text" id="edit-pass-reveal" />
+            <button type="button" class="picker-trigger-btn" onclick="openDateTimePicker('edit-pass-reveal', 'manage-room-modal', 'ID & Password Reveal Time')"> Pick</button>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="chip" onclick="document.getElementById('edit-pass-reveal').value='Instant (Unlocked)'">Instant Unlock</button>
+            <button type="button" class="chip" onclick="fillQuickTime('edit-pass-reveal', 5)">+5m</button>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:6px;">
+          <button type="button" class="btn-danger" onclick="deleteCurrentRoom()">Delete</button>
+          <button type="button" class="btn-secondary" onclick="closeSubModal('manage-room-modal')">Cancel</button>
+          <button type="button" class="btn-primary" onclick="handleUpdateRoomSubmit(event)">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup Roll & Reroll Modal (#13 - #15) -->
+  <div id="backup-roll-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="mono text-amber font-bold" style="font-size:11px;">RESERVE SLOTS #13 – #15</div>
+          <h3 style="font-size:20px;font-weight:900;">Backup Roll &amp; Reroll</h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeSubModal('backup-roll-modal')">&times;</button>
+      </div>
+
+      <p class="text-muted" style="font-size:13px;margin-bottom:12px;">
+        Choose how many backup teams from Slots <strong>#13–#15</strong> to promote into the Main Match Roster. Selected teams immediately unlock Room ID &amp; Password and receive a promotion alert.
+      </p>
+
+      <div class="grid-3" style="margin-bottom:12px;">
+        <button type="button" class="btn-primary" onclick="rollBackupSlots(1)">Roll 1</button>
+        <button type="button" class="btn-primary" onclick="rollBackupSlots(2)">Roll 2</button>
+        <button type="button" class="btn-primary" onclick="rollBackupSlots(3)">All 3</button>
+      </div>
+
+      <div id="backup-roll-status" class="sub-box" style="margin-bottom:12px;">
+        <div class="mono text-muted" style="font-size:11px;margin-bottom:6px;">CURRENTLY PROMOTED BACKUP SLOTS:</div>
+        <div id="promoted-backup-list" class="font-bold" style="font-size:13px;">None selected yet.</div>
+      </div>
+
+      <div class="grid-2">
+        <button type="button" class="btn-secondary" onclick="rerollBackupSlots()"> Reroll Selection</button>
+        <button type="button" class="btn-danger" onclick="clearBackupPromotions()">Reset Promotions</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Set Date and Time Wheel Modal -->
+  <div id="datetime-picker-modal" class="modal-backdrop hidden">
+    <div class="modal-panel" style="max-width:420px;background:#1C1C21;border-color:#2C2C34;padding:22px 18px 14px;">
+      <div style="margin-bottom:18px;padding:0 4px;">
+        <h3 id="dt-picker-title" style="font-size:21px;font-weight:600;color:#F4F4F5;">Set date and time</h3>
+      </div>
+
+      <!-- Date Wheel: Day | Month | Year -->
+      <div class="wheel-section">
+        <div class="wheel-col">
+          <div id="wheel-day" class="wheel-scroll-box"></div>
+        </div>
+        <div class="wheel-col">
+          <div id="wheel-month" class="wheel-scroll-box"></div>
+        </div>
+        <div class="wheel-col">
+          <div id="wheel-year" class="wheel-scroll-box"></div>
+        </div>
+      </div>
+
+      <!-- Time Wheel: Hour : Minute am/pm -->
+      <div class="wheel-time-row">
+        <div class="wheel-col">
+          <div id="wheel-hour" class="wheel-scroll-box"></div>
+        </div>
+        <div class="wheel-colon">:</div>
+        <div class="wheel-col">
+          <div id="wheel-minute" class="wheel-scroll-box"></div>
+        </div>
+        <div class="wheel-col">
+          <div id="wheel-ampm" class="wheel-scroll-box"></div>
+        </div>
+      </div>
+
+      <div class="wheel-footer-actions">
+        <button type="button" class="wheel-link-btn" onclick="clearDateTimePicker()">Clear</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="wheel-link-btn" onclick="closeDateTimePicker()">Cancel</button>
+          <button type="button" class="wheel-set-btn" onclick="confirmDateTimePicker()">Set</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       EMBEDDED CONFIGURATION & STATE ENGINE
+       ========================================================================= */
+    const EMBEDDED_FIREBASE_URL = ""; // Populated automatically on Export index.html
+    const STORAGE_KEY = "akz_guildwar_state_v4";
+    const USER_STORAGE_KEY = "akz_guildwar_user_v4";
+    const USERS_DB_KEY = "akz_guildwar_users_db_v4";
+
+    function createEmptySlots() {
+      return [{"slot": 1, "guildName": "AKZ Esports", "guildId": "8492019", "discord": "@akshayakz", "owner": "deadxhozta", "bermudaPts": 18, "purgatoryPts": 14, "kills": 9, "totalPts": 41}, {"slot": 2, "guildName": "Malabar Viper", "guildId": "7381920", "discord": "@malabarviper", "owner": "player02", "bermudaPts": 12, "purgatoryPts": 16, "kills": 7, "totalPts": 35}, {"slot": 3, "guildName": "Nilambur Wolves", "guildId": "6291834", "discord": "@nilamburwolves", "owner": "player03", "bermudaPts": 9, "purgatoryPts": 12, "kills": 6, "totalPts": 27}, {"slot": 4, "guildName": "Edakkara Blaze", "guildId": "5182739", "discord": "@edakkarablaze", "owner": "player04", "bermudaPts": 14, "purgatoryPts": 8, "kills": 5, "totalPts": 27}, {"slot": 5, "guildName": "Kozhikode Strikers", "guildId": "4928173", "discord": "@kozhikodestrikers", "owner": "player05", "bermudaPts": 8, "purgatoryPts": 11, "kills": 4, "totalPts": 23}, {"slot": 6, "guildName": "Waynad Shadow", "guildId": "3847561", "discord": "@waynadshadow", "owner": "player06", "bermudaPts": 6, "purgatoryPts": 9, "kills": 5, "totalPts": 20}, {"slot": 7, "guildName": "Thrissur Titans", "guildId": "2736452", "discord": "@thrissurtitans", "owner": "player07", "bermudaPts": 10, "purgatoryPts": 5, "kills": 3, "totalPts": 18}, {"slot": 8, "guildName": "Kochi Phantoms", "guildId": "1928374", "discord": "@kochiphantoms", "owner": "player08", "bermudaPts": 4, "purgatoryPts": 8, "kills": 4, "totalPts": 16}, {"slot": 9, "guildName": "Kannur Apex", "guildId": "9182736", "discord": "@kannurapex", "owner": "player09", "bermudaPts": 7, "purgatoryPts": 4, "kills": 3, "totalPts": 14}, {"slot": 10, "guildName": "Palakkad Surge", "guildId": "8273645", "discord": "@palakkadsurge", "owner": "player10", "bermudaPts": 5, "purgatoryPts": 3, "kills": 4, "totalPts": 12}, {"slot": 11, "guildName": "Idukki Venom", "guildId": "7162534", "discord": "@idukkivenom", "owner": "player11", "bermudaPts": 3, "purgatoryPts": 5, "kills": 2, "totalPts": 10}, {"slot": 12, "guildName": "Alappuzha Crew", "guildId": "6051423", "discord": "@alappuzhacrew", "owner": "player12", "bermudaPts": 2, "purgatoryPts": 4, "kills": 2, "totalPts": 8}, {"slot": 13, "guildName": "Backup Alpha", "guildId": "5940312", "discord": "@backupalpha", "owner": "backup13", "bermudaPts": 0, "purgatoryPts": 0, "kills": 0, "totalPts": 0}, {"slot": 14, "guildName": "Backup Omega", "guildId": "4839201", "discord": "@backupomega", "owner": "backup14", "bermudaPts": 0, "purgatoryPts": 0, "kills": 0, "totalPts": 0}, {"slot": 15, "guildName": "", "guildId": "", "discord": "", "owner": "", "bermudaPts": 0, "purgatoryPts": 0, "kills": 0, "totalPts": 0}];
+    }
+
+    let state = {
+      regOpen: false,
+      prizePool: "₹30,000 + trophies",
+      hostName: "Akshay AKZ",
+      regOpenTime: "Coming Soon",
+      regCloseTime: "Coming Soon",
+      passRevealTime: "Coming Soon",
+      passRevealTimestamp: 0,
+      points: { booyah: 12, second: 9, third: 8, kill: 1 },
+      leaderboardPublished: false,
+      rooms: [
+        {
+          name: "AKZ Pro League Finals",
+          roomId: "8492019",
+          roomPass: "akz2026",
+          regOpenTime: "Dec 7, 2026 10:00 AM",
+          regCloseTime: "Dec 7, 2026 11:00 PM",
+          passRevealTime: "Instant (Unlocked)",
+          regOpenTs: 0,
+          regCloseTs: 0,
+          revealTs: 0
+        }
+      ],
+      slots: createEmptySlots(),
+      promotedBackups: [], // e.g., [13, 15]
+      lastRollCount: 1
+    };
+
+    let currentUser = null;
+    let firebaseUrl = (function(){ try { return localStorage.getItem("akz_firebase_url"); } catch(e) { return ""; } })() || EMBEDDED_FIREBASE_URL || "";
+    let syncTimer = null;
+
+    /* =========================================================================
+       INITIALIZATION & PERSISTENCE
+       ========================================================================= */
+    function init() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = Object.assign({}, state, parsed);
+          if (!Array.isArray(state.slots) || state.slots.length !== 15) {
+            state.slots = createEmptySlots();
+          }
+          if (!Array.isArray(state.rooms)) state.rooms = [];
+          if (!Array.isArray(state.promotedBackups)) state.promotedBackups = [];
+        }
+        const savedUser = localStorage.getItem(USER_STORAGE_KEY);
+        if (savedUser) {
+          currentUser = JSON.parse(savedUser);
+        }
+      } catch (e) {
+        console.warn("Local state load fallback:", e);
+      }
+
+      if (firebaseUrl) {
+        document.getElementById("firebase-config-textarea").value = firebaseUrl;
+        connectFirebaseLoop();
+      }
+
+      evaluateRegistrationScheduleWindow();
+      renderAll();
+      setInterval(() => {
+        evaluateRegistrationScheduleWindow();
+        renderRoomsAndSchedule();
+      }, 2000);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (firebaseUrl) {
+        pushStateToFirebase();
+      }
+    }
+
+    /* =========================================================================
+       FIREBASE REALTIME DATABASE REST + TRANSACTION ENGINE (ZERO EXTERNAL SDK)
+       ========================================================================= */
+    function normalizeFirebaseUrl(raw) {
+      if (!raw) return "";
+      const match = raw.match(/https:\/\/[a-zA-Z0-9.-]+\.(?:firebaseio\.com|firebasedatabase\.app)/);
+      if (match) return match[0].replace(/\/$/, "");
+      return raw.trim().replace(/\/$/, "");
+    }
+
+    function connectFirebaseLoop() {
+      if (!firebaseUrl) return;
+      updateSyncIndicators(true);
+      pullStateFromFirebase();
+      if (syncTimer) clearInterval(syncTimer);
+      syncTimer = setInterval(pullStateFromFirebase, 2500);
+    }
+
+    async function pullStateFromFirebase() {
+      if (!firebaseUrl) return;
+      try {
+        const res = await fetch(firebaseUrl + "/guildwar.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && typeof remote === "object") {
+          state = Object.assign({}, state, remote);
+          if (!Array.isArray(state.slots) || state.slots.length !== 15) {
+            state.slots = createEmptySlots();
+          }
+          if (!Array.isArray(state.rooms)) state.rooms = [];
+          if (!Array.isArray(state.promotedBackups)) state.promotedBackups = [];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          updateSyncIndicators(true);
+        } else if (remote === null) {
+          await pushStateToFirebase();
+        }
+      } catch (err) {
+        updateSyncIndicators(false);
+      }
+    }
+
+    async function pushStateToFirebase() {
+      if (!firebaseUrl) return;
+      try {
+        await fetch(firebaseUrl + "/guildwar.json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        updateSyncIndicators(true);
+      } catch (err) {
+        updateSyncIndicators(false);
+      }
+    }
+
+    function updateSyncIndicators(isLive) {
+      const navPill = document.getElementById("nav-sync-pill");
+      const navText = document.getElementById("nav-sync-text");
+      const drawerStatus = document.getElementById("drawer-sync-status");
+      const consoleBadge = document.getElementById("console-sync-badge");
+
+      if (isLive && firebaseUrl) {
+        navPill.classList.add("live");
+        navText.textContent = "LIVE DB";
+        drawerStatus.textContent = "LIVE FIREBASE SYNC";
+        drawerStatus.className = "mono font-bold text-emerald";
+        consoleBadge.textContent = "LIVE DB";
+        consoleBadge.className = "mono font-bold text-emerald";
+      } else {
+        navPill.classList.remove("live");
+        navText.textContent = "LOCAL";
+        drawerStatus.textContent = "LOCAL STORAGE MODE";
+        drawerStatus.className = "mono font-bold text-amber";
+        consoleBadge.textContent = "LOCAL";
+        consoleBadge.className = "mono font-bold text-amber";
+      }
+    }
+
+    function applyFirebaseConfig() {
+      const raw = document.getElementById("firebase-config-textarea").value;
+      const clean = normalizeFirebaseUrl(raw);
+      if (!clean || !clean.startsWith("https://")) {
+        showToast("Enter a valid Firebase Realtime Database URL (https://...)");
+        return;
+      }
+      firebaseUrl = clean;
+      localStorage.setItem("akz_firebase_url", firebaseUrl);
+      connectFirebaseLoop();
+      pushStateToFirebase();
+      showToast("Connected to Firebase Realtime Sync!");
+    }
+
+    function exportConfiguredHtml() {
+      let source = document.documentElement.outerHTML;
+      const safeUrl = firebaseUrl.replace(/"/g, '\"');
+      source = source.replace(/const EMBEDDED_FIREBASE_URL = ".*?";/, `const EMBEDDED_FIREBASE_URL = "${safeUrl}";`);
+      const blob = new Blob(["<!DOCTYPE html>\n" + source], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("Exported ready-to-upload index.html!");
+    }
+
+    /* =========================================================================
+       AUTHENTICATION & ROLE ACCESS (admin / admin@akz)
+       ========================================================================= */
+    function handleLoginSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const username = document.getElementById("login-user").value.trim();
+      const password = document.getElementById("login-pass").value;
+      if (!username || !password) {
+        showToast("Please enter both Username and Password.");
+        return;
+      }
+
+      if (username.toLowerCase() === "admin" && password === "admin@akz") {
+        currentUser = { username: "admin", isAdmin: true };
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
+        closeModal("login-modal");
+        document.getElementById("login-warning-banner").classList.add("hidden");
+        renderAuth();
+        openConsole();
+        showToast("Welcome Admin! Command Console Unlocked.");
+        return;
+      }
+
+      const usersDb = JSON.parse(localStorage.getItem(USERS_DB_KEY) || "{}");
+      const key = username.toLowerCase();
+      if (usersDb[key] && usersDb[key] !== password) {
+        showToast("Incorrect password for " + username);
+        return;
+      }
+      if (!usersDb[key]) {
+        usersDb[key] = password;
+        localStorage.setItem(USERS_DB_KEY, JSON.stringify(usersDb));
+      }
+
+      currentUser = { username: username, isAdmin: false };
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
+      closeModal("login-modal");
+      document.getElementById("login-warning-banner").classList.add("hidden");
+      renderAll();
+      showToast("Logged in as " + username);
+    }
+
+    function handleUserRegisterSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const username = document.getElementById("reg-username").value.trim();
+      const password = document.getElementById("reg-password").value;
+      if (username.length < 3 || password.length < 4) {
+        showToast("Username (3+ chars) and Password (4+ chars) required.");
+        return;
+      }
+      if (username.toLowerCase() === "admin") {
+        showToast("Reserved username. Use Login for admin access.");
+        return;
+      }
+      const usersDb = JSON.parse(localStorage.getItem(USERS_DB_KEY) || "{}");
+      usersDb[username.toLowerCase()] = password;
+      localStorage.setItem(USERS_DB_KEY, JSON.stringify(usersDb));
+
+      currentUser = { username: username, isAdmin: false };
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
+      closeModal("register-user-modal");
+      document.getElementById("login-warning-banner").classList.add("hidden");
+      renderAll();
+      showToast("Account created! Welcome " + username);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem(USER_STORAGE_KEY);
+      closeModal("command-console-modal");
+      renderAll();
+      showToast("Logged out.");
+    }
+
+    function renderAuth() {
+      const outEl = document.getElementById("auth-logged-out");
+      const inEl = document.getElementById("auth-logged-in");
+      const lockBtn = document.getElementById("admin-lock-btn");
+      const floatBtn = document.getElementById("floating-console-btn");
+      const drawerBtn = document.getElementById("drawer-console-btn");
+
+      if (currentUser) {
+        outEl.classList.add("hidden");
+        inEl.classList.remove("hidden");
+        document.getElementById("current-username").textContent = currentUser.username;
+
+        if (currentUser.isAdmin) {
+          lockBtn.classList.remove("hidden");
+          floatBtn.classList.remove("hidden");
+          drawerBtn.classList.remove("hidden");
+        } else {
+          lockBtn.classList.add("hidden");
+          floatBtn.classList.add("hidden");
+          drawerBtn.classList.add("hidden");
+        }
+      } else {
+        outEl.classList.remove("hidden");
+        inEl.classList.add("hidden");
+        lockBtn.classList.add("hidden");
+        floatBtn.classList.add("hidden");
+        drawerBtn.classList.add("hidden");
+      }
+    }
+
+    /* =========================================================================
+       ATOMIC MULTI-DEVICE GUILD SLOT REGISTRATION (#01 -> #15)
+       ========================================================================= */
+        function formatDiscordAtPrefix(inputEl) {
+      if (!inputEl) return;
+      const cleaned = inputEl.value.replace(/^@+/, "").trimStart();
+      inputEl.value = cleaned ? "@" + cleaned : "";
+    }
+
+function handleClaimSlotClick() {
+      if (!currentUser) {
+        const warn = document.getElementById("login-warning-banner");
+        warn.classList.remove("hidden");
+        warn.scrollIntoView({ behavior: "smooth", block: "center" });
+        openModal("login-modal");
+        return;
+      }
+      if (!state.regOpen && !currentUser.isAdmin) {
+        showToast("Registration is currently CLOSED by host.");
+        return;
+      }
+      const claimed = state.slots.filter(s => s.guildName).length;
+      if (claimed >= 15) {
+        showToast("All 15 Guild Slots are full!");
+        return;
+      }
+      openModal("guild-slot-modal");
+    }
+
+    async function handleGuildSlotSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      if (!currentUser) return;
+
+      const guildName = document.getElementById("guild-name-input").value.trim();
+      const guildId = document.getElementById("guild-id-input").value.trim();
+      let rawDiscord = document.getElementById("guild-discord-input").value.trim().replace(/^@+/, "");
+      const discord = rawDiscord ? "@" + rawDiscord : "";
+      if (!guildName || !/^[0-9]{5,10}$/.test(guildId) || !discord) {
+        showToast("Enter Guild Name, 5-10 digit Guild ID, and Discord handle.");
+        return;
+      }
+
+      const btn = document.getElementById("claim-slot-submit-btn");
+      btn.disabled = true;
+      btn.textContent = "Locking Slot...";
+
+      try {
+        // Pull freshest remote slots first so simultaneous phones never collide
+        if (firebaseUrl) {
+          const res = await fetch(firebaseUrl + "/guildwar.json", { cache: "no-store" });
+          if (res.ok) {
+            const latest = await res.json();
+            if (latest && Array.isArray(latest.slots)) {
+              state = Object.assign({}, state, latest);
+            }
+          }
+        }
+
+        if (!state.regOpen && !currentUser.isAdmin) {
+          showToast("Registration just closed!");
+          closeModal("guild-slot-modal");
+          return;
+        }
+
+        // Prevent duplicate Guild ID
+        const duplicate = state.slots.find(s => s.guildId === guildId);
+        if (duplicate) {
+          showToast("Guild ID " + guildId + " is already registered in Slot #" + String(duplicate.slot).padStart(2, "0"));
+          return;
+        }
+
+        // Find first empty slot sequentially (1 -> 15)
+        const emptyIdx = state.slots.findIndex(s => !s.guildName);
+        if (emptyIdx === -1) {
+          state.regOpen = false;
+          saveState();
+          renderAll();
+          showToast("All 15 slots are now full!");
+          closeModal("guild-slot-modal");
+          return;
+        }
+
+        const assignedSlotNum = state.slots[emptyIdx].slot;
+        state.slots[emptyIdx] = {
+          slot: assignedSlotNum,
+          guildName,
+          guildId,
+          discord,
+          owner: currentUser.username,
+          bermudaPts: 0,
+          purgatoryPts: 0,
+          kills: 0,
+          totalPts: 0
+        };
+
+        // Auto-close registration if Slot #15 is now filled
+        const totalClaimed = state.slots.filter(s => s.guildName).length;
+        if (totalClaimed >= 15) {
+          state.regOpen = false;
+        }
+
+        // Write specifically to that slot path + regOpen so concurrent devices merge cleanly
+        if (firebaseUrl) {
+          await fetch(firebaseUrl + `/guildwar/slots/${emptyIdx}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(state.slots[emptyIdx])
+          });
+          if (totalClaimed >= 15) {
+            await fetch(firebaseUrl + "/guildwar/regOpen.json", {
+              method: "PUT",
+              body: JSON.stringify(false)
+            });
+          }
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+        document.getElementById("guild-name-input").value = "";
+        document.getElementById("guild-id-input").value = "";
+        document.getElementById("guild-discord-input").value = "";
+        closeModal("guild-slot-modal");
+        renderAll();
+
+        const tierLabel = assignedSlotNum <= 12 ? "MAIN ROSTER" : "BACKUP RESERVE";
+        showToast(`Claimed Slot #${String(assignedSlotNum).padStart(2, "0")} (${tierLabel})!`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit & Claim Next Slot →";
+      }
+    }
+
+    /* =========================================================================
+       ADMIN COMMAND CONSOLE CONTROLS
+       ========================================================================= */
+    function openConsole() {
+      if (!currentUser || !currentUser.isAdmin) return;
+      document.getElementById("admin-prize-input").value = state.prizePool;
+      document.getElementById("admin-host-input").value = state.hostName;
+      document.getElementById("pt-booyah-input").value = state.points.booyah;
+      document.getElementById("pt-second-input").value = state.points.second;
+      document.getElementById("pt-third-input").value = state.points.third;
+      document.getElementById("pt-kill-input").value = state.points.kill;
+      showClearConfirm(false);
+      renderConsoleState();
+      openModal("command-console-modal");
+    }
+
+    function switchConsoleTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".console-tab-pane").forEach(pane => {
+        pane.classList.add("hidden");
+      });
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      if (tabName === "rooms") renderAdminRooms();
+      if (tabName === "slots") renderAdminSlots();
+    }
+
+    function toggleRegistrationInstant() {
+      // Zero-delay optimistic UI update
+      state.scheduleAutoManaged = false;
+      state.regOpen = !state.regOpen;
+      renderConsoleState();
+      renderHeroAndSchedule();
+      saveState();
+      showToast(state.regOpen ? "Registration OPENED!" : "Registration CLOSED!");
+    }
+
+    function saveOverviewSettings() {
+      state.prizePool = document.getElementById("admin-prize-input").value.trim() || "₹30,000 + trophies";
+      state.hostName = document.getElementById("admin-host-input").value.trim() || "Akshay AKZ";
+      state.points = {
+        booyah: parseInt(document.getElementById("pt-booyah-input").value, 10) || 0,
+        second: parseInt(document.getElementById("pt-second-input").value, 10) || 0,
+        third: parseInt(document.getElementById("pt-third-input").value, 10) || 0,
+        kill: parseInt(document.getElementById("pt-kill-input").value, 10) || 0
+      };
+      recalculateTotalsOnly();
+      saveState();
+      renderAll();
+      showToast("Settings & Scoring Rules Saved!");
+    }
+
+    function publishLeaderboard(pub) {
+      recalculateTotalsOnly();
+      state.leaderboardPublished = pub;
+      saveState();
+      renderLeaderboard();
+      showToast(pub ? "Leaderboard Published Live!" : "Leaderboard Hidden.");
+    }
+
+    function showClearConfirm(show) {
+      const box = document.getElementById("clear-all-confirm-box");
+      if (show) box.classList.remove("hidden");
+      else box.classList.add("hidden");
+    }
+
+    function executeClearAll() {
+      state.slots = createEmptySlots();
+      state.rooms = [];
+      state.promotedBackups = [];
+      state.leaderboardPublished = false;
+      state.regOpen = false;
+      state.regOpenTime = "Coming Soon";
+      state.regCloseTime = "Coming Soon";
+      state.passRevealTime = "Coming Soon";
+      state.passRevealTimestamp = 0;
+      showClearConfirm(false);
+      saveState();
+      renderAll();
+      renderConsoleState();
+      showToast("All slots, rooms, and scores cleared!");
+    }
+
+    /* =========================================================================
+       CREATE & MANAGE TOURNAMENT ROOMS (WITH REG OPEN/CLOSE & REVEAL TIME)
+       ========================================================================= */
+    function fillQuickTime(inputId, offsetMinutes) {
+      const d = new Date(Date.now() + offsetMinutes * 60000);
+      const formatted = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const dateStr = d.toLocaleDateString([], { month: "short", day: "numeric" });
+      const el = document.getElementById(inputId);
+      el.value = `${dateStr}, ${formatted}`;
+      el.dataset.ts = String(d.getTime());
+    }
+
+    function handleCreateRoomSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const name = document.getElementById("new-room-name").value.trim();
+      const roomId = document.getElementById("new-room-id").value.trim();
+      const roomPass = document.getElementById("new-room-pass").value.trim();
+      if (!name || !roomId || !roomPass) {
+        showToast("Enter Room Name, Room ID, and Password.");
+        return;
+      }
+      const regOpenTime = document.getElementById("new-reg-open").value.trim() || "Open Now";
+      const regCloseTime = document.getElementById("new-reg-close").value.trim() || "Until Full";
+      const passInput = document.getElementById("new-pass-reveal");
+      const passRevealTime = passInput.value.trim() || "Instant (Unlocked)";
+      const revealTs = parseScheduleTimestamp(passRevealTime, passInput.dataset.ts);
+
+      const regOpenInput = document.getElementById("new-reg-open");
+      const regCloseInput = document.getElementById("new-reg-close");
+      const regOpenTs = parseScheduleTimestamp(regOpenTime, regOpenInput.dataset.ts);
+      const regCloseTs = parseScheduleTimestamp(regCloseTime, regCloseInput.dataset.ts);
+
+      state.rooms.push({
+        name,
+        roomId,
+        roomPass,
+        regOpenTime,
+        regCloseTime,
+        passRevealTime,
+        regOpenTs,
+        regCloseTs,
+        revealTs
+      });
+
+      // Sync latest room schedule onto public Invitational Card
+      state.regOpenTime = regOpenTime;
+      state.regCloseTime = regCloseTime;
+      state.regOpenTimestamp = regOpenTs;
+      state.regCloseTimestamp = regCloseTs;
+      state.passRevealTime = passRevealTime;
+      state.passRevealTimestamp = revealTs;
+      state.scheduleAutoManaged = true;
+
+      document.getElementById("new-room-name").value = "";
+      document.getElementById("new-room-id").value = "";
+      document.getElementById("new-room-pass").value = "";
+      saveState();
+      renderAll();
+      renderAdminRooms();
+      closeSubModal("create-room-modal");
+      switchConsoleTab("rooms");
+      showToast("Tournament Room Created!");
+    }
+
+    function openManageRoom(idx) {
+      const room = state.rooms[idx];
+      if (!room) return;
+      const cur = formatCurrentDateTimeString();
+      document.getElementById("edit-room-index").value = idx;
+      document.getElementById("edit-room-name").value = room.name;
+      document.getElementById("edit-room-id").value = room.roomId;
+      document.getElementById("edit-room-pass").value = room.roomPass;
+
+      const openVal = room.regOpenTime && room.regOpenTime !== "Coming Soon" ? room.regOpenTime : cur.text;
+      const closeVal = room.regCloseTime && room.regCloseTime !== "Coming Soon" ? room.regCloseTime : cur.text;
+      const revealVal = room.passRevealTime && room.passRevealTime !== "Coming Soon" ? room.passRevealTime : cur.text;
+
+      document.getElementById("edit-reg-open").value = openVal;
+      document.getElementById("edit-reg-close").value = closeVal;
+      document.getElementById("edit-pass-reveal").value = revealVal;
+      openSubModal("manage-room-modal");
+    }
+
+    function handleUpdateRoomSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const idx = parseInt(document.getElementById("edit-room-index").value, 10);
+      if (!state.rooms[idx]) return;
+
+      const passInput = document.getElementById("edit-pass-reveal");
+      const passRevealTime = passInput.value.trim() || "Instant (Unlocked)";
+      const revealTs = parseScheduleTimestamp(passRevealTime, passInput.dataset.ts);
+
+      const editOpenInput = document.getElementById("edit-reg-open");
+      const editCloseInput = document.getElementById("edit-reg-close");
+      const editOpenTime = editOpenInput.value.trim();
+      const editCloseTime = editCloseInput.value.trim();
+      const regOpenTs = parseScheduleTimestamp(editOpenTime, editOpenInput.dataset.ts);
+      const regCloseTs = parseScheduleTimestamp(editCloseTime, editCloseInput.dataset.ts);
+
+      state.rooms[idx] = {
+        name: document.getElementById("edit-room-name").value.trim(),
+        roomId: document.getElementById("edit-room-id").value.trim(),
+        roomPass: document.getElementById("edit-room-pass").value.trim(),
+        regOpenTime: editOpenTime,
+        regCloseTime: editCloseTime,
+        passRevealTime,
+        regOpenTs,
+        regCloseTs,
+        revealTs
+      };
+
+      state.regOpenTime = state.rooms[idx].regOpenTime;
+      state.regCloseTime = state.rooms[idx].regCloseTime;
+      state.regOpenTimestamp = regOpenTs;
+      state.regCloseTimestamp = regCloseTs;
+      state.passRevealTime = passRevealTime;
+      state.passRevealTimestamp = revealTs;
+      state.scheduleAutoManaged = true;
+
+      saveState();
+      renderAll();
+      renderAdminRooms();
+      closeSubModal("manage-room-modal");
+      showToast("Room Details Updated!");
+    }
+
+    function deleteCurrentRoom() {
+      const idx = parseInt(document.getElementById("edit-room-index").value, 10);
+      state.rooms.splice(idx, 1);
+      saveState();
+      renderAll();
+      renderAdminRooms();
+      closeSubModal("manage-room-modal");
+      showToast("Room Deleted.");
+    }
+
+    /* =========================================================================
+       BACKUP ROLL & REROLL (#13 - #15)
+       ========================================================================= */
+    function rollBackupSlots(count) {
+      state.lastRollCount = count;
+      const backupSlots = state.slots.filter(s => s.slot >= 13 && s.slot <= 15);
+      const claimedBackups = backupSlots.filter(s => s.guildName);
+      const pool = claimedBackups.length > 0 ? claimedBackups : backupSlots;
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const picked = shuffled.slice(0, Math.min(count, shuffled.length)).map(s => s.slot);
+      state.promotedBackups = picked.sort((a, b) => a - b);
+
+      saveState();
+      renderAll();
+      renderBackupRollStatus();
+      showToast("Promoted Backup Slot(s): " + state.promotedBackups.map(n => "#" + n).join(", "));
+    }
+
+    function rerollBackupSlots() {
+      rollBackupSlots(state.lastRollCount || 1);
+    }
+
+    function clearBackupPromotions() {
+      state.promotedBackups = [];
+      saveState();
+      renderAll();
+      renderBackupRollStatus();
+      showToast("Backup promotions cleared.");
+    }
+
+    function renderBackupRollStatus() {
+      const el = document.getElementById("promoted-backup-list");
+      if (!state.promotedBackups || state.promotedBackups.length === 0) {
+        el.textContent = "None selected yet (Only Main Slots #01–#12 have Room ID & Pass).";
+        el.className = "text-muted";
+        return;
+      }
+      el.className = "text-emerald font-bold";
+      el.innerHTML = state.promotedBackups.map(num => {
+        const s = state.slots[num - 1];
+        const name = s && s.guildName ? s.guildName : "Unclaimed Reserve";
+        return `<div>&#10003; Slot #${num} — ${escapeHtml(name)} (ID &amp; Pass Unlocked)</div>`;
+      }).join("");
+    }
+
+    function checkUserPromotionPopup() {
+      if (!currentUser || currentUser.isAdmin) return;
+      const userSlot = state.slots.find(s => s.owner && s.owner.toLowerCase() === currentUser.username.toLowerCase());
+      if (!userSlot) return;
+      if (userSlot.slot >= 13 && state.promotedBackups.includes(userSlot.slot)) {
+        const ackKey = `akz_promo_ack_${userSlot.slot}_${userSlot.guildId}`;
+        if (!sessionStorage.getItem(ackKey)) {
+          document.getElementById("promotion-alert-text").textContent =
+            `Your guild "${userSlot.guildName}" (Backup Slot #${userSlot.slot}) has been selected into the Main Slots! Room ID & Password are now revealed.`;
+          openModal("promotion-alert-modal");
+          sessionStorage.setItem(ackKey, "1");
+        }
+      }
+    }
+
+    function acknowledgePromotion() {
+      closeModal("promotion-alert-modal");
+      document.getElementById("rooms-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       SCORING & LEADERBOARD ENGINE
+       ========================================================================= */
+    function updateSlotScore(slotIndex, field, value) {
+      const num = parseInt(value, 10) || 0;
+      state.slots[slotIndex][field] = num;
+      const s = state.slots[slotIndex];
+      s.totalPts = (s.bermudaPts || 0) + (s.purgatoryPts || 0) + ((s.kills || 0) * (state.points.kill || 1));
+      const badge = document.getElementById(`slot-total-${slotIndex}`);
+      if (badge) badge.textContent = `${s.totalPts} PTS`;
+    }
+
+    function recalculateTotalsOnly() {
+      state.slots.forEach(s => {
+        s.totalPts = (s.bermudaPts || 0) + (s.purgatoryPts || 0) + ((s.kills || 0) * (state.points.kill || 1));
+      });
+    }
+
+    function recalculateAllStandings() {
+      recalculateTotalsOnly();
+      state.leaderboardPublished = true;
+      saveState();
+      renderAll();
+      renderAdminSlots();
+      showToast("Standings Calculated & Leaderboard Published!");
+    }
+
+    function kickSlot(idx) {
+      state.slots[idx] = {
+        slot: idx + 1,
+        guildName: "",
+        guildId: "",
+        discord: "",
+        owner: "",
+        bermudaPts: 0,
+        purgatoryPts: 0,
+        kills: 0,
+        totalPts: 0
+      };
+      saveState();
+      renderAll();
+      renderAdminSlots();
+      showToast("Slot #" + String(idx + 1).padStart(2, "0") + " cleared.");
+    }
+
+    /* =========================================================================
+       RENDERING FUNCTIONS
+       ========================================================================= */
+    function renderAll() {
+      renderAuth();
+      renderHeroAndSchedule();
+      renderRoomsAndSchedule();
+      renderSlots();
+      renderPointsAndPrize();
+      renderLeaderboard();
+      renderConsoleState();
+      checkUserPromotionPopup();
+    }
+
+        function evaluateRegistrationScheduleWindow() {
+      if (!state.scheduleAutoManaged) return;
+      const openAt = parseScheduleTimestamp(state.regOpenTime, state.regOpenTimestamp);
+      const closeAt = parseScheduleTimestamp(state.regCloseTime, state.regCloseTimestamp);
+      const claimed = state.slots.filter(s => s.guildName).length;
+      const now = Date.now();
+
+      if (claimed >= 15) {
+        if (state.regOpen) {
+          state.regOpen = false;
+          renderHeroAndSchedule();
+          renderConsoleState();
+        }
+        return;
+      }
+
+      if (openAt > 0 && now >= openAt) {
+        const pastClose = closeAt > 0 && now >= closeAt;
+        const shouldBeOpen = !pastClose;
+        if (state.regOpen !== shouldBeOpen) {
+          state.regOpen = shouldBeOpen;
+          renderHeroAndSchedule();
+          renderConsoleState();
+          saveState();
+        }
+      }
+    }
+
+function renderHeroAndSchedule() {
+      const badge = document.getElementById("hero-reg-badge");
+      const badgeText = document.getElementById("hero-reg-badge-text");
+      if (state.regOpen) {
+        badge.className = "status-badge status-open";
+        badgeText.textContent = "REGISTRATION OPEN";
+      } else {
+        badge.className = "status-badge status-closed";
+        badgeText.textContent = "REGISTRATION CLOSED";
+      }
+
+      const claimed = state.slots.filter(s => s.guildName).length;
+      document.getElementById("hero-claimed-count").textContent = claimed;
+      document.getElementById("display-reg-open").textContent = state.regOpenTime || "Coming Soon";
+      document.getElementById("display-reg-close").textContent = state.regCloseTime || "Coming Soon";
+      document.getElementById("display-pass-time").textContent = state.passRevealTime || "Coming Soon";
+      document.getElementById("display-host-name").textContent = (state.hostName || "AKSHAY AKZ").toUpperCase();
+      document.getElementById("hero-host-kicker").textContent = (state.hostName || "AKSHAY AKZ").toUpperCase();
+    }
+
+    function parseScheduleTimestamp(str, fallbackTs) {
+      if (fallbackTs && Number(fallbackTs) > 0) return Number(fallbackTs);
+      if (!str || typeof str !== "string") return 0;
+      const clean = str.trim();
+      if (!clean || clean.toLowerCase().includes("instant") || clean.toLowerCase().includes("coming soon")) return 0;
+      const parsed = Date.parse(clean);
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
+    function canViewerSeeRoomCredentials(room) {
+      if (!currentUser) return false;
+
+      // Enforce scheduled reveal time for everyone (including admin) unless explicitly unlocked
+      const revealAt = parseScheduleTimestamp(room.passRevealTime, room.revealTs);
+      if (!room.forceUnlocked && revealAt > 0 && Date.now() < revealAt) {
+        return false;
+      }
+
+      if (currentUser.isAdmin) return true;
+
+      // Check if user holds a Main Slot (#01-#12) or Promoted Backup Slot (#13-#15)
+      const userSlot = state.slots.find(s => s.owner && s.owner.toLowerCase() === currentUser.username.toLowerCase());
+      if (!userSlot) return false;
+      if (userSlot.slot >= 1 && userSlot.slot <= 12) return true;
+      if (userSlot.slot >= 13 && state.promotedBackups.includes(userSlot.slot)) return true;
+      return false;
+    }
+
+    function renderRoomsAndSchedule() {
+      const grid = document.getElementById("public-rooms-grid");
+      if (!state.rooms || state.rooms.length === 0) {
+        grid.innerHTML = `<div class="room-card text-muted" style="font-size:13px;">No custom match rooms created yet. Check back at Password Time.</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.rooms.map(room => {
+        const unlocked = canViewerSeeRoomCredentials(room);
+        const revealAt = parseScheduleTimestamp(room.passRevealTime, room.revealTs);
+        const lockReason = !currentUser
+          ? "Login required"
+          : (!room.forceUnlocked && revealAt > 0 && Date.now() < revealAt)
+            ? `Unlocks at ${escapeHtml(room.passRevealTime)}`
+            : "Main Slots (#01–#12) & Promoted Backups Only";
+
+        return `
+          <div class="room-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div class="font-black" style="font-size:15px;">${escapeHtml(room.name)}</div>
+              <span class="mono" style="font-size:10px;padding:3px 7px;border-radius:6px;background:${unlocked ? 'var(--emerald-tint)' : 'var(--bg-input)'};color:${unlocked ? 'var(--emerald)' : 'var(--text-dim)'};">
+                ${unlocked ? 'UNLOCKED' : 'LOCKED'}
+              </span>
+            </div>
+            <div class="mono text-dim" style="font-size:11px;margin-top:4px;">Reveal: ${escapeHtml(room.passRevealTime || "Instant")}</div>
+
+            ${unlocked ? `
+              <div class="cred-box">
+                <span class="mono text-muted" style="font-size:12px;">ID: <strong style="color:#FFF;">${escapeHtml(room.roomId)}</strong></span>
+                <button type="button" class="btn-secondary btn-sm" onclick="copyText('${escapeHtml(room.roomId)}')">Copy ID</button>
+              </div>
+              <div class="cred-box">
+                <span class="mono text-muted" style="font-size:12px;">PASS: <strong class="text-orange">${escapeHtml(room.roomPass)}</strong></span>
+                <button type="button" class="btn-primary btn-sm" onclick="copyText('${escapeHtml(room.roomPass)}')">Copy Pass</button>
+              </div>
+            ` : `
+              <div class="cred-box" style="justify-content:center;color:var(--text-dim);font-size:12px;padding:14px;">
+                 ${lockReason}
+              </div>
+            `}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderSlots() {
+      const mainGrid = document.getElementById("main-slots-grid");
+      const backupGrid = document.getElementById("backup-slots-grid");
+
+      const mainSlots = state.slots.slice(0, 12);
+      const backupSlots = state.slots.slice(12, 15);
+
+      document.getElementById("main-slots-counter").textContent = `${mainSlots.filter(s => s.guildName).length} / 12`;
+      document.getElementById("backup-slots-counter").textContent = `${backupSlots.filter(s => s.guildName).length} / 3`;
+
+      mainGrid.innerHTML = mainSlots.map(s => renderSlotCard(s, false)).join("");
+      backupGrid.innerHTML = backupSlots.map(s => renderSlotCard(s, true)).join("");
+    }
+
+    function renderSlotCard(s, isBackup) {
+      const numStr = "#" + String(s.slot).padStart(2, "0");
+      const isPromoted = isBackup && state.promotedBackups.includes(s.slot);
+      const cls = isPromoted ? "slot-card promoted" : (s.guildName ? "slot-card claimed" : "slot-card");
+
+      return `
+        <div class="${cls}">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="slot-num">${numStr}</span>
+            ${isPromoted ? `<span class="mono text-emerald font-bold" style="font-size:9px;">MAIN PROMOTED</span>` : (isBackup ? `<span class="mono text-amber" style="font-size:9px;">BACKUP</span>` : ``)}
+          </div>
+          ${s.guildName ? `
+            <div>
+              <div class="slot-name">${escapeHtml(s.guildName)}</div>
+              <div class="slot-meta">ID: ${escapeHtml(s.guildId)}</div>
+              ${(currentUser && currentUser.isAdmin && s.discord) ? `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;">
+                  <span class="slot-meta" style="color:var(--text-muted);">${escapeHtml(s.discord)}</span>
+                  <button type="button" class="btn-secondary btn-sm" style="min-height:24px;height:24px;padding:0 8px;font-size:10px;" onclick="copyText('${escapeHtml(s.discord)}')">Copy</button>
+                </div>
+              ` : ``}
+            </div>
+          ` : `
+            <div class="text-dim" style="font-size:12px;font-style:italic;">Available Slot</div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderPointsAndPrize() {
+      document.getElementById("public-prize-pool").textContent = state.prizePool;
+      document.getElementById("pt-booyah-display").textContent = state.points.booyah;
+      document.getElementById("pt-second-display").textContent = state.points.second;
+      document.getElementById("pt-third-display").textContent = state.points.third;
+      document.getElementById("pt-kill-display").textContent = state.points.kill;
+    }
+
+    function renderLeaderboard() {
+      const container = document.getElementById("public-leaderboard-container");
+      if (!state.leaderboardPublished) {
+        container.innerHTML = `<div class="room-card text-muted" style="font-size:13px;">Standings will appear here once matches conclude and the host publishes the leaderboard.</div>`;
+        return;
+      }
+
+      const ranked = state.slots
+        .filter(s => s.guildName)
+        .sort((a, b) => (b.totalPts - a.totalPts) || (b.kills - a.kills));
+
+      if (ranked.length === 0) {
+        container.innerHTML = `<div class="room-card text-muted" style="font-size:13px;">No registered teams to rank yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Slot</th>
+                <th>Guild</th>
+                <th>Kills</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ranked.map((team, idx) => `
+                <tr>
+                  <td class="mono font-black ${idx === 0 ? 'text-orange' : ''}">#${idx + 1}</td>
+                  <td class="mono text-muted">#${String(team.slot).padStart(2, "0")}</td>
+                  <td class="font-bold">${escapeHtml(team.guildName)}</td>
+                  <td class="mono">${team.kills || 0}</td>
+                  <td class="mono font-black text-orange">${team.totalPts || 0} PTS</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderConsoleState() {
+      const label = document.getElementById("console-reg-status-label");
+      const sw = document.getElementById("reg-toggle-switch");
+      if (state.regOpen) {
+        label.textContent = "OPEN";
+        label.className = "mono font-black text-emerald";
+        sw.classList.add("on");
+      } else {
+        label.textContent = "CLOSED";
+        label.className = "mono font-black text-red";
+        sw.classList.remove("on");
+      }
+      const claimed = state.slots.filter(s => s.guildName).length;
+      document.getElementById("console-slot-badge").textContent = `${claimed} / 15 SLOTS`;
+      renderBackupRollStatus();
+    }
+
+    function renderAdminRooms() {
+      const list = document.getElementById("admin-rooms-list");
+      if (!state.rooms || state.rooms.length === 0) {
+        list.innerHTML = `<div class="sub-box text-muted" style="font-size:13px;">No rooms created yet. Tap <strong>+ Create Room</strong> above.</div>`;
+        return;
+      }
+      list.innerHTML = state.rooms.map((r, idx) => `
+        <div class="sub-box" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="min-width:0;">
+            <div class="font-black" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.name)}</div>
+            <div class="mono text-muted" style="font-size:11px;margin-top:2px;">ID: ${escapeHtml(r.roomId)} | Pass: ${escapeHtml(r.roomPass)}</div>
+            <div class="mono text-orange" style="font-size:10px;margin-top:2px;">Reveal: ${escapeHtml(r.passRevealTime || "Instant")}</div>
+          </div>
+          <button type="button" class="btn-secondary btn-sm" style="flex-shrink:0;" onclick="openManageRoom(${idx})">Manage</button>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminSlots() {
+      const list = document.getElementById("admin-slots-list");
+      list.innerHTML = state.slots.map((s, idx) => `
+        <div class="admin-slot-item">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <div>
+              <span class="mono font-black text-orange">#${String(s.slot).padStart(2, "0")}</span>
+              <span class="font-bold" style="margin-left:6px;font-size:13px;">${s.guildName ? escapeHtml(s.guildName) : '<span class="text-dim">Unclaimed</span>'}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span id="slot-total-${idx}" class="mono font-bold text-emerald" style="font-size:11px;">${s.totalPts || 0} PTS</span>
+              ${s.discord ? `<button type="button" class="btn-secondary btn-sm" style="min-height:26px;height:26px;padding:0 8px;font-size:10px;" onclick="copyText('${escapeHtml(s.discord)}')">Copy</button>` : ``}
+              ${s.guildName ? `<button type="button" class="btn-danger btn-sm" style="min-height:26px;height:26px;padding:0 7px;font-size:10px;" onclick="kickSlot(${idx})">Kick</button>` : ``}
+            </div>
+          </div>
+          ${s.discord ? `<div class="mono text-muted" style="font-size:11px;margin-bottom:8px;">Discord: <strong style="color:var(--text-main);">${escapeHtml(s.discord)}</strong></div>` : ``}
+          <div class="grid-3">
+            <div>
+              <label style="font-size:9px;">Bermuda</label>
+              <input type="number" value="${s.bermudaPts || 0}" oninput="updateSlotScore(${idx}, 'bermudaPts', this.value)" style="padding:7px 8px;font-size:14px;" />
+            </div>
+            <div>
+              <label style="font-size:9px;">Purgatory</label>
+              <input type="number" value="${s.purgatoryPts || 0}" oninput="updateSlotScore(${idx}, 'purgatoryPts', this.value)" style="padding:7px 8px;font-size:14px;" />
+            </div>
+            <div>
+              <label style="font-size:9px;">Kills</label>
+              <input type="number" value="${s.kills || 0}" oninput="updateSlotScore(${idx}, 'kills', this.value)" style="padding:7px 8px;font-size:14px;" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
+       MODAL & UI UTILITIES
+       ========================================================================= */
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function formatCurrentDateTimeString() {
+      const now = new Date();
+      const monthName = MONTHS[now.getMonth()];
+      const day = now.getDate();
+      const year = now.getFullYear();
+      const h24 = now.getHours();
+      const ampm = h24 >= 12 ? "PM" : "AM";
+      const hour = String(h24 % 12 || 12).padStart(2, "0");
+      const minute = String(now.getMinutes()).padStart(2, "0");
+      return {
+        text: `${monthName} ${day}, ${year} ${hour}:${minute} ${ampm}`,
+        ts: String(now.getTime())
+      };
+    }
+
+    function openSubModal(id) {
+      document.getElementById("command-console-modal").classList.add("hidden");
+      if (id === "backup-roll-modal") renderBackupRollStatus();
+      if (id === "create-room-modal") {
+        const cur = formatCurrentDateTimeString();
+        ["new-reg-open", "new-reg-close", "new-pass-reveal"].forEach(inputId => {
+          const el = document.getElementById(inputId);
+          if (el && !el.value.trim()) {
+            el.value = cur.text;
+            el.dataset.ts = cur.ts;
+          }
+        });
+      }
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function closeSubModal(id) {
+      document.getElementById(id).classList.add("hidden");
+      document.getElementById("command-console-modal").classList.remove("hidden");
+    }
+
+    function toggleDrawer() {
+      document.getElementById("mobile-drawer").classList.toggle("hidden");
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied: " + text));
+      } else {
+        const tmp = document.createElement("input");
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        showToast("Copied: " + text);
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+        /* =========================================================================
+       SET DATE AND TIME WHEEL PICKER ENGINE
+       ========================================================================= */
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const YEARS = [2025, 2026, 2027];
+    const DAYS = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, "0"));
+    const HOURS = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
+    const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, "0"));
+    const AMPMS = ["am", "pm"];
+
+    let wheelState = {
+      targetInputId: "",
+      parentModalId: "",
+      day: "07",
+      monthIdx: 11,
+      year: 2026,
+      hour: "10",
+      minute: "10",
+      ampm: "am"
+    };
+
+    function openDateTimePicker(targetInputId, parentModalId, labelTitle) {
+      wheelState.targetInputId = targetInputId;
+      wheelState.parentModalId = parentModalId;
+      document.getElementById("dt-picker-title").textContent = labelTitle || "Set date and time";
+
+      const now = new Date();
+      wheelState.day = String(now.getDate()).padStart(2, "0");
+      wheelState.monthIdx = now.getMonth();
+      wheelState.year = YEARS.includes(now.getFullYear()) ? now.getFullYear() : 2026;
+      const h24 = now.getHours();
+      wheelState.ampm = h24 >= 12 ? "pm" : "am";
+      wheelState.hour = String(h24 % 12 || 12).padStart(2, "0");
+      wheelState.minute = String(now.getMinutes()).padStart(2, "0");
+
+      buildWheelColumn("wheel-day", DAYS, wheelState.day, val => { wheelState.day = val; });
+      buildWheelColumn("wheel-month", MONTHS, MONTHS[wheelState.monthIdx], val => { wheelState.monthIdx = MONTHS.indexOf(val); });
+      buildWheelColumn("wheel-year", YEARS.map(String), String(wheelState.year), val => { wheelState.year = parseInt(val, 10); });
+      buildWheelColumn("wheel-hour", HOURS, wheelState.hour, val => { wheelState.hour = val; });
+      buildWheelColumn("wheel-minute", MINUTES, wheelState.minute, val => { wheelState.minute = val; });
+      buildWheelColumn("wheel-ampm", AMPMS, wheelState.ampm, val => { wheelState.ampm = val; });
+
+      document.getElementById(parentModalId).classList.add("hidden");
+      document.getElementById("datetime-picker-modal").classList.remove("hidden");
+
+      setTimeout(() => {
+        selectWheelItem("wheel-day", wheelState.day);
+        selectWheelItem("wheel-month", MONTHS[wheelState.monthIdx]);
+        selectWheelItem("wheel-year", String(wheelState.year));
+        selectWheelItem("wheel-hour", wheelState.hour);
+        selectWheelItem("wheel-minute", wheelState.minute);
+        selectWheelItem("wheel-ampm", wheelState.ampm);
+      }, 20);
+    }
+
+    function buildWheelColumn(elId, items, selectedVal, onSelect) {
+      const box = document.getElementById(elId);
+      box.innerHTML = items.map(item =>
+        `<div class="wheel-item ${item === selectedVal ? 'selected' : ''}" data-val="${item}" onclick="selectWheelItem('${elId}', '${item}')">${item}</div>`
+      ).join("");
+
+      const idx = Math.max(0, items.indexOf(selectedVal));
+      box.scrollTop = idx * 36;
+
+      box.onscroll = () => {
+        const nearestIdx = Math.min(items.length - 1, Math.max(0, Math.round(box.scrollTop / 36)));
+        const val = items[nearestIdx];
+        highlightWheelItem(box, val);
+        onSelect(val);
+      };
+    }
+
+    function selectWheelItem(elId, val) {
+      const box = document.getElementById(elId);
+      const items = Array.from(box.querySelectorAll(".wheel-item"));
+      const idx = items.findIndex(el => el.dataset.val === val);
+      if (idx >= 0) {
+        box.scrollTop = idx * 36;
+        highlightWheelItem(box, val);
+        if (elId === "wheel-day") wheelState.day = val;
+        if (elId === "wheel-month") wheelState.monthIdx = MONTHS.indexOf(val);
+        if (elId === "wheel-year") wheelState.year = parseInt(val, 10);
+        if (elId === "wheel-hour") wheelState.hour = val;
+        if (elId === "wheel-minute") wheelState.minute = val;
+        if (elId === "wheel-ampm") wheelState.ampm = val;
+      }
+    }
+
+    function highlightWheelItem(box, val) {
+      box.querySelectorAll(".wheel-item").forEach(el => {
+        el.classList.toggle("selected", el.dataset.val === val);
+      });
+    }
+
+    function clearDateTimePicker() {
+      const targetInput = document.getElementById(wheelState.targetInputId);
+      if (targetInput) {
+        targetInput.value = "";
+        targetInput.dataset.ts = "0";
+      }
+      closeDateTimePicker();
+    }
+
+    function closeDateTimePicker() {
+      document.getElementById("datetime-picker-modal").classList.add("hidden");
+      if (wheelState.parentModalId) {
+        document.getElementById(wheelState.parentModalId).classList.remove("hidden");
+      }
+    }
+
+    function confirmDateTimePicker() {
+      const monthName = MONTHS[wheelState.monthIdx] || "Dec";
+      const formatted = `${monthName} ${parseInt(wheelState.day, 10)}, ${wheelState.year} ${wheelState.hour}:${wheelState.minute} ${wheelState.ampm.toUpperCase()}`;
+      const d = new Date(`${monthName} ${parseInt(wheelState.day, 10)}, ${wheelState.year} ${wheelState.hour}:${wheelState.minute} ${wheelState.ampm.toUpperCase()}`);
+      const targetInput = document.getElementById(wheelState.targetInputId);
+      if (targetInput) {
+        targetInput.value = formatted;
+        targetInput.dataset.ts = isNaN(d.getTime()) ? "0" : String(d.getTime());
+      }
+      closeDateTimePicker();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
